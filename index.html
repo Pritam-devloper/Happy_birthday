@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Joydev! 🎉</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        @keyframes shimmer {
+            0% { background-position: -1000px 0; }
+            100% { background-position: 1000px 0; }
+        }
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        .fade-in {
+            animation: fadeIn 1s ease-out forwards;
+        }
+        .bounce {
+            animation: bounce 2s infinite;
+        }
+        .float {
+            animation: float 3s ease-in-out infinite;
+        }
+        .pulse {
+            animation: pulse 2s ease-in-out infinite;
+        }
+        .shimmer {
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            background-size: 1000px 100%;
+            animation: shimmer 3s infinite;
+        }
+        .slide-in {
+            animation: slideIn 0.8s ease-out forwards;
+        }
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background-color: #f0f;
+            animation: confetti-fall 3s linear infinite;
+        }
+        @keyframes confetti-fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        .balloon {
+            position: fixed;
+            font-size: 3rem;
+            animation: float-up 6s ease-in infinite;
+        }
+        @keyframes float-up {
+            0% { 
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% { 
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        .sparkle {
+            position: fixed;
+            width: 4px;
+            height: 4px;
+            background: white;
+            border-radius: 50%;
+            box-shadow: 0 0 10px white;
+            animation: sparkle-anim 2s ease-in-out infinite;
+        }
+        @keyframes sparkle-anim {
+            0%, 100% { opacity: 0; transform: scale(0); }
+            50% { opacity: 1; transform: scale(1); }
+        }
+        .gradient-text {
+            background: linear-gradient(45deg, #ff6b6b, #feca57, #48dbfb, #ff9ff3);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradient-shift 3s ease infinite;
+        }
+        @keyframes gradient-shift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-purple-600 via-pink-500 to-red-500 min-h-screen flex items-center justify-center py-8">
+    
+    <!-- Confetti Elements -->
+    <div id="confetti-container"></div>
+    
+    <!-- Balloon Elements -->
+    <div id="balloon-container"></div>
+    
+    <!-- Sparkle Elements -->
+    <div id="sparkle-container"></div>
+
+    <!-- Main Card -->
+    <div class="container mx-auto px-4 py-8">
+        <div class="max-w-2xl mx-auto bg-white rounded-3xl shadow-2xl overflow-hidden fade-in relative">
+            
+            <!-- Header -->
+            <div class="bg-gradient-to-r from-purple-500 via-pink-500 to-red-500 p-8 text-center relative overflow-hidden shimmer">
+                <div class="text-6xl mb-4 bounce pulse">🎂</div>
+                <h1 class="text-5xl font-bold text-white mb-2 drop-shadow-lg">Happy Birthday!</h1>
+                <h2 class="text-4xl font-bold gradient-text mb-2" style="-webkit-text-fill-color: white;">Joydev</h2>
+                <div class="absolute top-4 right-4 text-4xl bounce" style="animation-delay: 0.5s;">🎈</div>
+                <div class="absolute top-4 left-4 text-4xl bounce" style="animation-delay: 1s;">🎉</div>
+            </div>
+
+            <!-- Content -->
+            <div class="p-8 space-y-6">
+                
+                <!-- Birthday Message -->
+                <div class="text-center space-y-4 slide-in">
+                    <p class="text-xl text-gray-700 leading-relaxed font-medium">
+                        Wishing you a day filled with happiness, laughter, and all the things that bring you joy! 🎉
+                    </p>
+                    <p class="text-lg text-gray-600">
+                        May this special day bring you endless joy and tons of precious memories! 🎈
+                    </p>
+                    <div class="text-6xl">✨</div>
+                </div>
+
+                <!-- Emoji Section -->
+                <div class="flex justify-center space-x-4 text-4xl py-4">
+                    <span class="float" style="animation-delay: 0s;">🎁</span>
+                    <span class="float" style="animation-delay: 0.5s;">🎊</span>
+                    <span class="float" style="animation-delay: 1s;">🎉</span>
+                    <span class="float" style="animation-delay: 1.5s;">🎈</span>
+                    <span class="float" style="animation-delay: 2s;">🎂</span>
+                </div>
+
+                <!-- Wishes List -->
+                <div class="bg-gradient-to-br from-purple-50 via-pink-50 to-blue-50 rounded-2xl p-6 space-y-3 shadow-lg border-2 border-purple-200">
+                    <h3 class="text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-pink-600 text-center mb-4">✨ Birthday Wishes ✨</h3>
+                    <ul class="space-y-3 text-gray-700">
+                        <li class="flex items-start slide-in hover:translate-x-2 transition-transform duration-300" style="animation-delay: 0.2s;">
+                            <span class="text-2xl mr-3">🌟</span>
+                            <span class="font-medium">May all your dreams come true this year!</span>
+                        </li>
+                        <li class="flex items-start slide-in hover:translate-x-2 transition-transform duration-300" style="animation-delay: 0.4s;">
+                            <span class="text-2xl mr-3">💪</span>
+                            <span class="font-medium">Wishing you success in everything you do!</span>
+                        </li>
+                        <li class="flex items-start slide-in hover:translate-x-2 transition-transform duration-300" style="animation-delay: 0.6s;">
+                            <span class="text-2xl mr-3">😊</span>
+                            <span class="font-medium">May your life be filled with love and happiness!</span>
+                        </li>
+                        <li class="flex items-start slide-in hover:translate-x-2 transition-transform duration-300" style="animation-delay: 0.8s;">
+                            <span class="text-2xl mr-3">🚀</span>
+                            <span class="font-medium">Here's to another year of amazing adventures!</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Button -->
+                <div class="text-center pt-4">
+                    <button onclick="celebrate()" class="bg-gradient-to-r from-purple-600 via-pink-600 to-red-600 hover:from-purple-700 hover:via-pink-700 hover:to-red-700 text-white font-bold py-4 px-10 rounded-full text-xl shadow-2xl transform transition hover:scale-110 hover:shadow-pink-500/50 active:scale-95 relative overflow-hidden">
+                        <span class="relative z-10">🎉 Celebrate! 🎉</span>
+                        <div class="absolute inset-0 shimmer"></div>
+                    </button>
+                </div>
+
+            </div>
+
+            <!-- Footer -->
+            <div class="bg-gradient-to-r from-purple-100 via-pink-100 to-red-100 p-6 text-center">
+                <p class="text-gray-700 font-semibold text-lg">Have an amazing birthday, Joydev! 🎊</p>
+                <p class="text-sm text-gray-600 mt-2 flex items-center justify-center gap-1">
+                    Made with <span class="text-red-500 text-xl pulse">❤️</span> just for you
+                </p>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // Create confetti
+        function createConfetti() {
+            const confettiContainer = document.getElementById('confetti-container');
+            const colors = ['#ff0000', '#00ff00', '#0000ff', '#ffff00', '#ff00ff', '#00ffff', '#ffa500', '#ff69b4'];
+            
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.animationDelay = Math.random() * 3 + 's';
+                confetti.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                confettiContainer.appendChild(confetti);
+            }
+        }
+
+        // Create balloons
+        function createBalloons() {
+            const balloonContainer = document.getElementById('balloon-container');
+            const balloonEmojis = ['🎈', '🎈', '🎈', '🎈'];
+            
+            for (let i = 0; i < 8; i++) {
+                const balloon = document.createElement('div');
+                balloon.className = 'balloon';
+                balloon.textContent = balloonEmojis[Math.floor(Math.random() * balloonEmojis.length)];
+                balloon.style.left = Math.random() * 100 + 'vw';
+                balloon.style.animationDelay = Math.random() * 5 + 's';
+                balloon.style.animationDuration = (Math.random() * 3 + 4) + 's';
+                balloonContainer.appendChild(balloon);
+            }
+        }
+
+        // Create sparkles
+        function createSparkles() {
+            const sparkleContainer = document.getElementById('sparkle-container');
+            
+            for (let i = 0; i < 30; i++) {
+                const sparkle = document.createElement('div');
+                sparkle.className = 'sparkle';
+                sparkle.style.left = Math.random() * 100 + 'vw';
+                sparkle.style.top = Math.random() * 100 + 'vh';
+                sparkle.style.animationDelay = Math.random() * 2 + 's';
+                sparkleContainer.appendChild(sparkle);
+            }
+        }
+
+        // Celebrate function
+        function celebrate() {
+            // Play celebration animation
+            alert('🎉🎊 Happy Birthday Joydev! 🎊🎉\n\nHave the most wonderful day ever!');
+            
+            // Add more confetti and balloons
+            createConfetti();
+            createBalloons();
+            
+            // Add fireworks effect
+            document.body.style.animation = 'pulse 0.5s ease-in-out';
+            setTimeout(() => {
+                document.body.style.animation = '';
+            }, 500);
+        }
+
+        // Initial effects on load
+        window.addEventListener('load', () => {
+            createConfetti();
+            createBalloons();
+            createSparkles();
+            
+            // Continuous balloon creation
+            setInterval(createBalloons, 8000);
+        });
+    </script>
+
+</body>
+</html>
